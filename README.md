@@ -7,10 +7,10 @@ This Python script performs Optical Character Recognition (OCR) on an image file
 The script uses the `pytesseract` library (a Python wrapper for Google's Tesseract-OCR Engine) to extract text from an image. It then processes the extracted text by splitting it into lines and further into columns based on whitespace. The data is saved into a CSV file with a predefined header.
 
 Key features:
-- Extracts text from a PNG image (currently hardcoded as "image.png")
+- Extracts text from a PNG image (configurable via command-line argument)
 - Splits text into lines and columns
 - Writes up to 6 columns per row to the CSV
-- Outputs to "extracted_data.csv"
+- Outputs to a CSV file named after the input image (e.g., "image.csv" for "image.png")
 
 ## Requirements
 
@@ -23,7 +23,7 @@ Key features:
 
 1. Install Python dependencies:
    ```
-   pip install pytesseract pillow
+   pip install -r requirements.txt
    ```
 
 2. Install Tesseract OCR:
@@ -35,12 +35,17 @@ Key features:
 
 ## Usage
 
-1. Place your image file as "image.png" in the same directory as the script.
+1. Place your image file in the directory or specify the path.
 2. Run the script:
    ```
-   python ocr_to_csv.py
+   python ocr_to_csv.py --image path/to/your/image.png
    ```
-3. The extracted data will be saved to "extracted_data.csv".
+   Or use the short option:
+   ```
+   python ocr_to_csv.py -i path/to/your/image.png
+   ```
+   If no image path is provided, it defaults to "image.png".
+3. The extracted data will be saved to a CSV file named after the image (e.g., "image.csv" for "image.png").
 
 ## Customization
 
